@@ -1,4 +1,7 @@
+***
 ### Week No. 1
+***
+
 * Guidelines on testing your code:
 
 > **Try test cases that are qualitatively different from what you used to design your algorithm.** In the case of our rectangle example, the two examples we used to build the algorithm were both fairly similar, but the third example (which we used to show the flaw) was noticeably different—the rectangles overlapped in a very different way.
