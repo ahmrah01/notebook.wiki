@@ -80,8 +80,18 @@ struct rect_tag {
 > The ability to put things together and have them work as expected is called composability and is important to building not only programs, but other complex systems. If you put a for loop inside of an if statement, you do not need to worry about any special rules or odd behaviors: you only need to know how a for loop and an if statement work, and you can reason about the behavior of their combination.
 
 * EMACS basics
-  - Ctrl-x 2 -> splits screen horizontally into 2
-  - Ctrl-x o -> switch between buffers
+  - Ctrl-x 2      -> splits screen horizontally (3 to split side by side)
+  - Ctrl-x o      -> switch between buffers
   - Ctrl-x Ctrl-f -> open an existing file or create a new one
   - Ctrl-x Ctrl-c -> exit
-  - Ctrl-x Ctrl-s -> save a file 
+  - Ctrl-x Ctrl-s -> save a file
+  - Ctrl-s        -> search (as you type)
+  - Ctrl-l        -> redraw the screen
+  - Ctrl-a        -> go to start of line (e for end of line)    
+  
+  Here's the GNU official cheat sheet: [Cheat Sheet](https://www.gnu.org/software/emacs/refcards/pdf/refcard.pdf)
+
+* Git
+  - [Cheat Sheet](https://git-scm.com/book/en/v2)
+
+  
