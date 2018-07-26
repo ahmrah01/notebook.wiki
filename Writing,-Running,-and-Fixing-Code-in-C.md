@@ -94,4 +94,42 @@ struct rect_tag {
 * Git
   - [Cheat Sheet](https://git-scm.com/book/en/v2)
 
-  
+***
+### Week No. 2
+***
+
+* Compilation
+
+![Courtesy: Coursera](https://d3c33hcgiwev3.cloudfront.net/imageAssetProxy.v1/77RYpbmcEeeZcg6zWBk5EA_a1a84fd101dc9181bf4fb6586f9055f3_Compilation-Process.png?expiry=1532649600000&hmac=0pBHmPPtJTi0c4VRGJo7S3d93k64mVQR6J6S5DGFH08)
+
+> The first step, in the upper left is the preprocessor, which takes your C source file and combines it with any header files that it includes, as well as expanding any macros that you might have used. If you wrote your own header file, you would include it by placing its name in quotation marks (e.g., #include "myHeader.h"). (This is not a formal rule, but a very common convention.). angle brackets (<>) are used for standard C header files.
+
+> Header files primarily contain three things: function prototypes, macro definitions, and type declarations. The *function prototype* tells the compiler that the function exists somewhere in the program, as well as the return and argument types of the function and allows for the number and type of arguments and return value to be checked without having the entire function definition available. In the case of printf, stdio.h provides the prototype. The actual implementation of printf is inside the C standard library. 
+
+> The simplest use of a *macro* definition is to define a constant. This directive (from stdlib.h) tells the preprocessor to define the symbol EXIT_SUCCESS to be 0. Whenever the preprocessor encounters the symbol EXIT_SUCCESS, it sees that it is defined as a macro and expands the macro to its definition. In this case, the definition is just 0, so the preprocessor replaces EXIT_SUCCESS with 0 in the source it passes on to the later stages of compilation. Note that the preprocessor splits the input into identifiers, and checks each identifier to see if it is a defined macro, so EXIT_SUCCESS_42 will NOT expand to 0_42, but rather will not be considered a macro and preprocessor will leave it alone (unless it is defined elsewhere). Another advantage of using macro defined constants is portability. While 0 may indicate success on your platform—the combination of the type of hardware and the operating system you have—it may mean failure on some other platform.
+
+* How to find if N is a prime number?
+  ```c
+  if (N < 2) return 0;
+  for (i=2; i<N;i++)
+    if (N % i == 0) return 0;
+  return 1;
+  ```
+* Like many UNIX commands, **man** takes arguments on the command line to specify exactly what it should do. In the case of man, these arguments (typically) specify which page (or pages) you want it to display for you. In the example above, we gave the man command two arguments: -S3 and printf. The -S3 argument tells man to look in section 3 of the manual, which is dedicated to the C library.
+
+* More about Macros
+```c
+#define SQUARE(x) x * x
+```
+> What happens if we attempt SQUARE(z-y)? If this were a function, we would evaluate z-y to a value and copy it into the stack frame for a call to SQUARE, however, this is a macro expansion, so the preprocessor works only with text. It expands the macro by replacing x in the macro definition with the text z-y, resulting in z-y * z-y. Note that this will compute z- (y*z) -y, which is not z-y squared. Use this instead:
+```c
+#define SQUARE(x) ((x) * (x))
+```
+
+* More about Header files
+> Another example of type declarations in standard header files are the integer types in stdint.h. As mentioned previously, integers come in different sizes, and the size of an int varies from platform to platform. Often programmers do not care too much about the size of an int, but sometimes using a specifically sized int is important. stdint.h defines types such as int32_t (which is guaranteed to be a 32-bit signed int on any platform), or uint64_t (which is always a 64-bit unsigned int).
+> **int printf(const char *, ...)** - The prototype for printf contains a few features that we have not seen yet. You can think of const char * as being the type for a literal string, and the ... means that printf takes a variable number of arguments.
+
+* Compilation Errors
+[Cheat Sheet](http://aop.cs.cornell.edu/errors/index.html)
+> Programs are usually compiled with no optimizations for testing and debugging (the code transformation makes the program very difficult to debug), and then re-compiled with optimizations once they are ready for release/use. Typically, real programs compiled with gcc are compiled with -O3 when they are optimized. gcc provides a variety of other options to control optimization at a finer level of detail.
