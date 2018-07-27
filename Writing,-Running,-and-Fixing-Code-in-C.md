@@ -133,3 +133,27 @@ struct rect_tag {
 * Compilation Errors
 [Cheat Sheet](http://aop.cs.cornell.edu/errors/index.html)
 > Programs are usually compiled with no optimizations for testing and debugging (the code transformation makes the program very difficult to debug), and then re-compiled with optimizations once they are ready for release/use. Typically, real programs compiled with gcc are compiled with -O3 when they are optimized. gcc provides a variety of other options to control optimization at a finer level of detail.
+
+* Assembler
+> The important thing to understand about this step is that it results in an object file. The object file contains the machine-executable instructions for the source file that you compiled, but is not yet a complete program. The object file may reference functions that it does not define (such as those in the C library, or those written in other files). You can request that gcc stop after it assembles an object file by specifying the **-c** option.
+
+> This ability to stop is important for large programs, where you will split the code into multiple different C files. Splitting the program into large files is primarily useful for splitting into manageable pieces. However, each source file can be individually compiled to an object file, and those object files can then be linked together (as we will discuss in the next section). If you change the code in one file, you can recompile only that file (to generate a new object file for it), and re-link the program without recompiling any of the other source files.
+
+* Linking
+> The final step of the process is to link the program. Linking the program takes one or more object files and combines them together with various libraries, as well as some startup code, and produces the actual executable binary. The object files refer to functions by name, and the linker’s job is to resolve these references—finding the matching definition. If the linker cannot find the definition for a name (called a “symbol”) that is used, or if the same symbol is defined multiple times, it will report an error.
+
+> The C library is one such example, which is linked in by default. For other libraries, you must specifically request that the linker link with the library with the **-l** command line option, specifying the name of the library right after the l.
+
+* Make
+> [Link](https://www.gnu.org/software/make/manual/)
+
+* Valgrind
+[Link](http://valgrind.org/docs/manual/)
+
+* Compile Options
+```
+-Wall -Wsign-compare -Wwrite-strings -Wtype-limits -Werror
+```
+
+> Recent versions of gcc also support an option -fsanitize=address which will generate code that includes extra checking to help detect a variety of problems at runtime. Using this option is also strongly recommended during your development cycle. However, we will note that (at least with gcc 4.8.2 and valgrind 3.10.0) you cannot run a program built with this option in valgrind. The two tools detect different, but overlapping sets of problems, so use of both is a good idea—they just have to be used separately.
+
