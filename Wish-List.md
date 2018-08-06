@@ -34,7 +34,7 @@
   - The Art of Multiprocessor Programming
   - Modern x86 Assembly Programming Language 
 
-* HDL and Verification Methodology
+* **HDL and Verification Methodology**
   - SystemVerilog Reference Manual
   - Doulos Comprehensive UVM Guide
   - A Practical Guide to adopting UVM
