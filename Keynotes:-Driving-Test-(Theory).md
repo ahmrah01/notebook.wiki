@@ -1,3 +1,11 @@
+## Test 2
+- If tyres are underinflated, your braking might be adversely affected, which could be dangerous. It is important to check tyre pressures regularly.
+- The emergency roadside phone will allow the emergency services to know where you are so that you will spend as little time as possible on the hard shoulder.
+- Skidding is usually caused by the driver braking, accelerating, or steering too harshly or driving too fast for the road conditions.
+- You need to update your V5C if you move house so the DVLA will know where you live.
+- When travelling at 70 mph in good conditions, your car will travel about 315 feet (96 metres) in the time that it takes you to see and react to a hazard and bring your car to a complete stop. In comparison, the Big Ben clock tower is about 315 feet (96 metres) tall. If conditions are not good, your car may travel a much longer distance before you can stop it completely.
+- Check the pressure on cold tyres to get the most accurate readings. Tyres warm up as the vehicle is driven.
+
 ## Test 7
 - A burn should be cooled for at least 10 minutes, although the longer, the better. Clean, cold water or other non-toxic 
   liquid should be used.
